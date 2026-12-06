@@ -90,6 +90,11 @@ Write `.env.example` files (committed) with placeholder values for every secret.
 
 Secrets go only in `.env` files — never hardcoded, never in comments.
 
+Where the spec has the matching feature, build these in now:
+- Check permissions and recalculate prices on the server; never trust the client.
+- Rate-limit login and sensitive endpoints; cap AI spend per user; require user approval before AI takes sensitive actions.
+- Validate upload type and size; return generic errors, with details only in server logs.
+
 ---
 
 ## Step 7 — Snyk scan loop
