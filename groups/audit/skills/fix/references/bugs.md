@@ -1,11 +1,3 @@
----
-name: bugs
-description: "Audit a codebase (or a scoped area of it) for real, substantiated bugs using parallel specialized agents, rigorously verify every finding before reporting it, then optionally plan and execute the fixes via parallel scoped implementation agents."
-argument-hint: <path or module to audit, and/or a target bug count — optional, defaults to the whole repo>
-allowed-tools: Agent, AskUserQuestion, Read, Edit, Write, Bash, Grep, Glob
-disable-model-invocation: true
----
-
 # Bug Bounty: Parallel Audit → Verify → Plan → Fix
 
 Finds real bugs by fanning audit work out across parallel agents scoped to distinct
@@ -39,6 +31,24 @@ run concurrently. Each agent's brief must include:
   wrong output`, not style nits, hypotheticals, or "this could theoretically..." speculation.
 - Instruction to check existing tests for the area — a gap in test coverage is often exactly
   where a real bug hides, and an existing test that already covers the concern rules it out.
+- For areas touching auth, data, money, uploads, external input or AI calls: the relevant
+  lines of the security checklist below.
+
+### Security checklist
+
+- **Access**: weak password policy or no 2FA on sensitive accounts; missing row-level security
+  or database rules; permissions checked only on the client.
+- **Input and money**: prices or totals trusted from the client; XSS or SQL injection; uploads
+  without type and size checks.
+- **Secrets and exposure**: secrets in code or git; internal errors or stack traces shown to
+  users; plain HTTP.
+- **Abuse and AI**: no rate limit on login or sensitive endpoints; no cost cap on AI calls; AI
+  able to take sensitive actions without user approval.
+- **Operations**: outdated dependencies with known vulnerabilities; no logs or alerts for
+  security events.
+
+Probe only local or dev environments, never production. A checklist miss is a claim like any
+other and goes through Step 3; missing 2FA, logs or alerts usually belongs under Hardening.
 
 ## Step 3: Verify every finding — never trust raw agent output
 
@@ -136,7 +146,3 @@ Final report: what changed per package, any deliberate scope decisions an implem
 made on its own judgment, anything explicitly skipped and why (e.g. a suggested fix that would
 itself have introduced a regression), and any out-of-scope follow-ups surfaced along the way.
 Do not commit unless asked.
-
-## Task
-
-$ARGUMENTS

@@ -1,12 +1,3 @@
----
-name: solid
-description: "Audits a codebase (or a scoped area of it) against SOLID/DRY and its own documented conventions, implements a user-approved refactor of the confirmed violations, and verifies it with the project's own gates plus a bug-class sweep (lean) or a two-track adversarial regression pass (thorough). Use when a working codebase has grown duplicated or diverged logic, god classes, or drift from its own documented conventions."
-argument-hint: <path or module to audit — optional, defaults to the whole repo>
-allowed-tools: Agent, AskUserQuestion, Read, Edit, Write, Bash, Grep, Glob
-disable-model-invocation: true
-effort: high
----
-
 # SOLID Audit → Pragmatic Refactor → Regression Pass
 
 Audits the target codebase for SOLID/DRY violations with concrete evidence, implements a
@@ -41,7 +32,7 @@ when the request already implies it):
     the plan yourself and verify with the project's own gates plus the bug-class sweep.
   - **Thorough** (recommended for an unfamiliar repo or a high-risk change): adds a
     refactor-depth choice, a dedicated Plan agent, and a two-track adversarial regression
-    pass. See [thorough.md](thorough.md) — load it only in this mode.
+    pass. See [solid-thorough.md](solid-thorough.md) — load it only in this mode.
 
 Lean + whole repo is a valid combination: it still fans out by layer in Step 1, it just skips
 the Plan agent and the adversarial tracks.
@@ -88,7 +79,7 @@ the current source doesn't survive into the plan. Prefer LSP (`findReferences`) 
 
 ## Step 2: Triage
 
-**Thorough:** first ask the refactor-depth question in [thorough.md](thorough.md).
+**Thorough:** first ask the refactor-depth question in [solid-thorough.md](solid-thorough.md).
 
 Both modes: order the verified findings cheapest/lowest-risk first. If there are more than
 ~15, don't try to do them all in one pass — split them into:
@@ -102,7 +93,7 @@ Both modes: order the verified findings cheapest/lowest-risk first. If there are
 ## Step 3: Design and get approval
 
 **Lean:** you already hold full context — write the plan yourself. **Thorough:** use the
-Plan-agent flow in [thorough.md](thorough.md), then spot-verify its output yourself.
+Plan-agent flow in [solid-thorough.md](solid-thorough.md), then spot-verify its output yourself.
 
 The plan must contain: a **Context** section (why this pass, the baseline), the in-scope
 findings ranked (each with file:line, failure scenario, concrete fix), the deferred list with
@@ -152,7 +143,7 @@ Both modes:
    old name/literal you consolidated. Fix anything new, re-run, and repeat until every hit is
    either the new central definition, fixed, or on the deferred list. Only then move on.
 
-**Thorough:** additionally run the two-track pass in [thorough.md](thorough.md).
+**Thorough:** additionally run the two-track pass in [solid-thorough.md](solid-thorough.md).
 
 ## Step 7: Close out
 
@@ -168,7 +159,3 @@ alone. Re-run the gates. Then:
   paths the test suite can't cover.
 
 Do not commit unless asked; follow the project's own staging/commit policy.
-
-## Task
-
-$ARGUMENTS

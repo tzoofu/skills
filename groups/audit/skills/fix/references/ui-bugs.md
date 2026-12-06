@@ -1,20 +1,7 @@
----
-name: ui-bugs
-description: "Given a report that some UI control (\"the X button doesn't work\") is broken, find its true root cause, generalize it into a precise bug signature, sweep the whole codebase for that same signature, fix every instance, and verify live in a real browser."
-argument-hint: <description of the reported-broken control>
-allowed-tools: Task, Read, Edit, Write, Grep, Glob, Bash, mcp__playwright__browser_navigate, mcp__playwright__browser_click, mcp__playwright__browser_snapshot, mcp__playwright__browser_resize, mcp__playwright__browser_tabs
-disable-model-invocation: true
----
-
 # UI Bug Sweep
 
 A user reports a control that doesn't do what it should ("the top login button doesn't work", "the save button on X does nothing"). The naive fix patches that one spot. This skill instead treats the report as evidence of a *bug class*, fixes every instance of that class, and proves the fix works by driving a real browser — not just by passing a type-check.
 
-## Task
-
-$ARGUMENTS
-
----
 
 ## Step 1: Find the real root cause
 

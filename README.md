@@ -41,12 +41,9 @@ Each skill writes the brief, runs the other agent, then verifies the result itse
 
 | Command | What it does |
 | --- | --- |
-| [`/audit:bugs`](./groups/audit/skills/bugs/) | Audit a codebase for real, substantiated bugs using parallel specialized agents, rigorously verify every finding, then optionally plan and execute the fixes via parallel scoped implementation agents |
 | [`/audit:detangle`](./groups/audit/skills/detangle/) | Untangle a messy or AI-generated codebase without behavior changes: map real coupling (imports + git co-change), get plan approval, then reorganize into feature folders, split mixed-responsibility files, merge only true duplicates, and clean comments and tests, with typecheck/lint/tests gating every step |
-| [`/audit:perf`](./groups/audit/skills/perf/) | Audit a web/mobile app for speed and perceived performance and get a prioritized, measured action plan with code snippets |
-| [`/audit:regression`](./groups/audit/skills/regression/) | Analyze the current branch diff and produce a manual testing board + Playwright test plan scoped to what changed |
-| [`/audit:solid`](./groups/audit/skills/solid/) | Audit a codebase (or a scoped area) against SOLID/DRY and its own documented conventions, implement a user-approved refactor of the confirmed violations, and verify with the project's own gates plus a bug-class sweep (lean) or a two-track adversarial regression pass (thorough) |
-| [`/audit:ui-bugs`](./groups/audit/skills/ui-bugs/) | Given a report that a UI control doesn't work, find the true root cause, generalize it into a bug signature, sweep the codebase for the same signature, fix every instance, and verify live with Playwright |
+| [`/audit:fix`](./groups/audit/skills/fix/) | One command: scan a project for bugs, security, performance, design, RTL/accessibility, dependency and test-quality problems, fix the verified safe findings and get a test checklist (`--dry` only reports; UI findings are never auto-fixed); or describe one problem (broken button, slow page, duplicated logic, a security scanner report) to run that deeper workflow |
+| [`/audit:vet`](./groups/audit/skills/vet/) | Vet a third-party skill, plugin or MCP repo before installing it: fetch into an isolated folder without running anything, inspect hooks, permissions, network and secret access, obfuscation and prompt injection, and get a safe / caution / don't-install verdict with `file:line` evidence |
 
 ### `git` — history cleanup
 
@@ -67,6 +64,7 @@ Single-skill plugins; Claude Code shows them as `/<name>:<name>`.
 | [`generate-docs`](./skills/generate-docs/) | Explore a codebase and generate one reference doc per major subsystem under `docs/`, then wire them into CLAUDE.md with a reference table |
 | [`quick-codex-pet`](./skills/quick-codex-pet/) | Create a Codex custom pet package from a person or character reference image, with `pet.json`, `spritesheet.webp`, and atlas validation |
 | [`setup-cloud-routine`](./skills/setup-cloud-routine/) | Set up or update a claude.ai scheduled cloud routine (RemoteTrigger) for a recurring task — picks the right scheduling mechanism, checks available MCP connectors, chooses a live config-storage approach, and verifies with a manual run |
+| [`split-session`](./skills/split-session/) | Split one Claude Code session transcript into two resumable sessions at a topic boundary (e.g. after `/exit`), with a backup and verification |
 | [`spec-to-monorepo`](./skills/spec-to-monorepo/) | Takes a rough AI-generated spec or plan and turns it into a working, secure, documented multi-service monorepo — architecture review, service scaffolding, cross-service wiring, Snyk scanning, and a project README + CLAUDE.md with real gotchas |
 
 ## Creating Your Own Skills

@@ -17,6 +17,13 @@
       "keywords": ["meta", "workflow", "capture", "reuse"]
     },
     {
+      "name": "split-session",
+      "source": "./skills/split-session",
+      "description": "Command: /split-session — split one Claude Code session transcript into two resumable sessions at a topic boundary, with backup and verification.",
+      "category": "universal",
+      "keywords": ["claude-code", "session", "transcript", "history"]
+    },
+    {
       "name": "spec-to-monorepo",
       "source": "./skills/spec-to-monorepo",
       "description": "Command: /spec-to-monorepo — turn a rough spec into a working, secure, documented multi-service monorepo with architecture review, scaffolding, and Snyk scanning.",
@@ -74,9 +81,9 @@
     {
       "name": "audit",
       "source": "./groups/audit",
-      "description": "Commands: /audit:bugs, :solid, :detangle, :ui-bugs, :perf, :regression — find real bugs, SOLID/DRY drift, tangled codebase structure, broken UI controls, performance problems and regression risk, then plan or apply verified fixes.",
+      "description": "Commands: /audit:fix, :detangle, :vet — fix scans a project for bugs, security, performance, design, RTL/accessibility, dependency and test problems (or takes one reported problem) and verifies its fixes; detangle reorganizes a messy codebase without behavior changes; vet checks a third-party skill or plugin before you install it.",
       "category": "universal",
-      "keywords": ["audit", "bugs", "solid", "refactor", "structure", "performance", "regression", "playwright"],
+      "keywords": ["audit", "bugs", "solid", "refactor", "structure", "performance", "regression", "playwright", "rtl", "accessibility", "dependencies", "security", "vet"],
       "strict": false
     },
     {

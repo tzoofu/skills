@@ -1,6 +1,6 @@
 ---
 name: detangle
-description: "Untangle a messy, fast-grown or AI-generated codebase into a clean, feature-organized structure without changing behavior: maps real coupling (imports plus git co-change history), proposes a plan for approval, then reorganizes folders, splits mixed-responsibility files, merges only true duplicates, and cleans comments and tests, with typecheck/lint/tests gating every step. Use when the structure is the problem (everything dumped in src/, giant utils files, copy-pasted helpers after vibe-coding); for SOLID/DRY design drift use /audit:solid."
+description: "Untangle a messy, fast-grown or AI-generated codebase into a clean, feature-organized structure without changing behavior: maps real coupling (imports plus git co-change history), proposes a plan for approval, then reorganizes folders, splits mixed-responsibility files, merges only true duplicates, and cleans comments and tests, with typecheck/lint/tests gating every step. Use when the structure is the problem (everything dumped in src/, giant utils files, copy-pasted helpers after vibe-coding); for SOLID/DRY design drift use /audit:fix."
 argument-hint: <path or module — optional, defaults to the whole repo>
 allowed-tools: AskUserQuestion, Read, Edit, Write, Bash, Grep, Glob, Agent
 disable-model-invocation: true
@@ -104,7 +104,7 @@ call sites. Gate.
 
 ## Step 5: Merge true duplicates
 
-Follow `/audit:solid`'s rule: duplication is a problem only when copies change for the same
+Follow this rule: duplication is a problem only when copies change for the same
 reason. Merge only groups backed by Step 1 co-change evidence or identical domain rules. Similar-
 looking code with different owners stays duplicated. When in doubt, leave it and list it under
 deferred. Gate.

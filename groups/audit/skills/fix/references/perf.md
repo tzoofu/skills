@@ -1,18 +1,7 @@
----
-name: perf
-description: "Audit a web or mobile app for speed and perceived performance against a fixed, deduplicated checklist and output a prioritized markdown plan with code snippets. Works on a repo or on a short project description. Use instead of ad-hoc perf advice for a consistent report with overkill guardrails; for Next.js on Vercel also consider the vercel:performance-optimizer agent."
-argument-hint: <project path or short description — optional>
-allowed-tools: Bash, Read, Grep, Glob, Agent, mcp__datadog-mcp__search_datadog_rum_events, mcp__datadog-mcp__aggregate_rum_events, mcp__plugin_vercel_vercel__aggregate_pageviews, mcp__plugin_vercel_vercel__get_observability_schema, mcp__plugin_vercel_vercel__create_observability_query, mcp__expo-mcp__observe_metrics, mcp__expo-mcp__observe_metrics_summary
-disable-model-invocation: true
----
-
 # Performance Audit
 
 Audit a web or mobile project against the checklist below and produce a prioritized plan. Never invent numbers: every gain is an estimate tied to a measured baseline, or marked `unmeasured`.
 
-## Task
-
-$ARGUMENTS
 
 ## Step 1: Detect input mode and stack
 
@@ -34,7 +23,7 @@ Record the baseline. If nothing is measurable, say so in the report and make "ad
 
 For a repo, delegate the heavy reading to one read-only subagent (`Explore` or general-purpose) with an inline brief: the detected stack, the checklist IDs from Step 4 that apply, and "return a findings list of `ID | file:line | evidence`, no file dumps". Skip groups that do not apply (no DB checks for a static site, no SSR for a pure API).
 
-## Step 4: Checklist (about 29 checks, deduplicated)
+## Step 4: Checklist (about 31 checks, deduplicated)
 
 **UX / perceived speed**
 - U1 Skeleton screens for async content
@@ -42,6 +31,7 @@ For a repo, delegate the heavy reading to one read-only subagent (`Explore` or g
 - U3 Streaming for LLM responses
 - U4 Background jobs for genuinely heavy work (report generation, video, bulk import)
 - U5 Debounce search input (about 300ms)
+- U6 Heavy client work off the main thread (Web Worker; native module or worklet on React Native)
 
 **Assets**
 - A1 WebP/AVIF instead of PNG/JPEG
@@ -59,6 +49,7 @@ For a repo, delegate the heavy reading to one read-only subagent (`Explore` or g
 - N5 Client timeout (about 3s) with `AbortController`
 - N6 Code splitting by route, dynamic import for heavy components
 - N7 Defer or lazy-load third-party scripts
+- N8 No unused or oversized dependencies (check imports and the bundle analyzer; suggest removals only)
 
 **DB / cache**
 - D1 N+1 queries
