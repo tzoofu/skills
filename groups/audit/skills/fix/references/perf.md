@@ -23,7 +23,7 @@ Record the baseline. If nothing is measurable, say so in the report and make "ad
 
 For a repo, delegate the heavy reading to one read-only subagent (`Explore` or general-purpose) with an inline brief: the detected stack, the checklist IDs from Step 4 that apply, and "return a findings list of `ID | file:line | evidence`, no file dumps". Skip groups that do not apply (no DB checks for a static site, no SSR for a pure API).
 
-## Step 4: Checklist (about 31 checks, deduplicated)
+## Step 4: Checklist (about 36 checks, deduplicated)
 
 **UX / perceived speed**
 - U1 Skeleton screens for async content
@@ -32,6 +32,7 @@ For a repo, delegate the heavy reading to one read-only subagent (`Explore` or g
 - U4 Background jobs for genuinely heavy work (report generation, video, bulk import)
 - U5 Debounce search input (about 300ms)
 - U6 Heavy client work off the main thread (Web Worker; native module or worklet on React Native)
+- U7 Fire-and-forget promises in serverless handlers (can be dropped when the function freezes after the response): use `after()` / `waitUntil`
 
 **Assets**
 - A1 WebP/AVIF instead of PNG/JPEG
@@ -40,6 +41,8 @@ For a repo, delegate the heavy reading to one read-only subagent (`Explore` or g
 - A4 CDN for static assets
 - A5 Brotli/gzip on text responses
 - A6 Only the font weights actually used; `font-display: swap`
+- A7 Thumbnails that download full-size originals: serve a fixed-width optimized variant (one width, so one transformation per image)
+- A8 Long immutable `Cache-Control` set at upload for content-addressed / UUID-named objects (default object-store caching is often only 1h)
 
 **Network / API**
 - N1 HTTP/2 or HTTP/3
@@ -57,6 +60,8 @@ For a repo, delegate the heavy reading to one read-only subagent (`Explore` or g
 - D3 Redis (or equivalent) for hot, repeated reads
 - D4 Connection pooling
 - D5 `Cache-Control` (immutable for hashed statics, stale-while-revalidate for data)
+- D6 Per-instance in-memory cache on serverless, refilled from the DB by every cold or scaled instance: use a shared platform cache (Runtime Cache / KV) with tag invalidation, awaited on write
+- D7 Full-collection reads on per-event paths (notification fan-out, per-create checks): use a cached reader or an indexed query
 
 **Rendering**
 - R1 SSR / ISR / static generation for critical pages
