@@ -41,6 +41,7 @@ Each skill writes the brief, runs the other agent, then verifies the result itse
 
 | Command | What it does |
 | --- | --- |
+| [`/audit:all`](./groups/audit/skills/all/) | Run the whole audit on your own project in one pass: `/audit:detangle` first (local checkpoint commits, plan approval), then `/audit:fix` (changes left uncommitted), then one combined report; `--dry` only reports |
 | [`/audit:detangle`](./groups/audit/skills/detangle/) | Untangle a messy or AI-generated codebase without behavior changes: map real coupling (imports + git co-change), get plan approval, then reorganize into feature folders, split mixed-responsibility files, merge only true duplicates, and clean comments and tests, with typecheck/lint/tests gating every step |
 | [`/audit:fix`](./groups/audit/skills/fix/) | One command: scan a project for bugs, security, performance, design, RTL/accessibility, dependency and test-quality problems, fix the verified safe findings and get a test checklist (`--dry` only reports; UI findings are never auto-fixed); or describe one problem (broken button, slow page, duplicated logic, a security scanner report) to run that deeper workflow |
 | [`/audit:vet`](./groups/audit/skills/vet/) | Vet a third-party skill, plugin or MCP repo before installing it: fetch into an isolated folder without running anything, inspect hooks, permissions, network and secret access, obfuscation and prompt injection, and get a safe / caution / don't-install verdict with `file:line` evidence |

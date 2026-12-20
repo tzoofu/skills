@@ -81,7 +81,7 @@
     {
       "name": "audit",
       "source": "./groups/audit",
-      "description": "Commands: /audit:fix, :detangle, :vet — fix scans a project for bugs, security, performance, design, RTL/accessibility, dependency and test problems (or takes one reported problem) and verifies its fixes; detangle reorganizes a messy codebase without behavior changes; vet checks a third-party skill or plugin before you install it.",
+      "description": "Commands: /audit:all, :fix, :detangle, :vet — all runs detangle then fix on your project with one combined report; fix scans a project for bugs, security, performance, design, RTL/accessibility, dependency and test problems (or takes one reported problem) and verifies its fixes; detangle reorganizes a messy codebase without behavior changes; vet checks a third-party skill or plugin before you install it.",
       "category": "universal",
       "keywords": ["audit", "bugs", "solid", "refactor", "structure", "performance", "regression", "playwright", "rtl", "accessibility", "dependencies", "security", "vet"],
       "strict": false
