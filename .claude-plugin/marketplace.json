@@ -17,6 +17,13 @@
       "keywords": ["meta", "workflow", "capture", "reuse"]
     },
     {
+      "name": "review-spec",
+      "source": "./skills/review-spec",
+      "description": "Command: /review-spec — review a branch's spec against the real code and its Jira ticket, report findings, then apply approved fixes as staged edits.",
+      "category": "universal",
+      "keywords": ["spec", "review", "jira", "planning"]
+    },
+    {
       "name": "split-session",
       "source": "./skills/split-session",
       "description": "Command: /split-session — split one Claude Code session transcript into two resumable sessions at a topic boundary, with backup and verification.",
@@ -75,7 +82,14 @@
       "source": "./groups/delegate",
       "description": "Commands: /delegate:claude, :codex, :cursor, :cursor-parallel, :cursor-review, :ollama — hand scoped work, reviews or parallel worktree tasks to another coding agent (Claude Code CLI, Codex, Cursor, local Ollama), then verify the result.",
       "category": "universal",
-      "keywords": ["delegate", "codex", "cursor", "ollama", "claude-code", "review"],
+      "keywords": [
+        "delegate",
+        "codex",
+        "cursor",
+        "ollama",
+        "claude-code",
+        "review"
+      ],
       "strict": false
     },
     {
@@ -83,7 +97,21 @@
       "source": "./groups/audit",
       "description": "Commands: /audit:all, :fix, :detangle, :vet — all runs detangle then fix on your project with one combined report; fix scans a project for bugs, security, performance, design, RTL/accessibility, dependency and test problems (or takes one reported problem) and verifies its fixes; detangle reorganizes a messy codebase without behavior changes; vet checks a third-party skill or plugin before you install it.",
       "category": "universal",
-      "keywords": ["audit", "bugs", "solid", "refactor", "structure", "performance", "regression", "playwright", "rtl", "accessibility", "dependencies", "security", "vet"],
+      "keywords": [
+        "audit",
+        "bugs",
+        "solid",
+        "refactor",
+        "structure",
+        "performance",
+        "regression",
+        "playwright",
+        "rtl",
+        "accessibility",
+        "dependencies",
+        "security",
+        "vet"
+      ],
       "strict": false
     },
     {
