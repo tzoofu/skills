@@ -47,13 +47,13 @@ The CLI auto-loads `CLAUDE.md`, `AGENTS.md` and `.cursor/rules`, so repo rules a
 
 ### Model ladder — cheapest model that can do the job, escalate on evidence
 
-Run `agent --list-models` (or `agent models`) first; the list changes. Cost data (Cursor usage page, Oct 2026): `composer-2.5-fast` is billed **Free**; `gpt-5.3-codex-high`, `gemini-4-argon-high` and `grok` are billed against the plan ($0.1–3+ per run, multi-million-token runs). Re-check the usage page occasionally — Free status can change.
+Run `agent --list-models` (or `agent models`) first; the list changes. Cost data (Cursor usage page, Oct 2026): `composer-2.5-fast` is billed **Free**; `gpt-5.3-codex-high`, `gemini-4-argon-high` and `grok` are billed against the plan ($0.1–3+ per run, multi-million-token runs). The cost of `gpt-6.2-sol` and `gpt-6.3-astra` has not been measured. Re-check the usage page occasionally — Free status can change.
 
 | Tier | Model | Start here when |
 |---|---|---|
 | 0 — Free | `composer-2.5-fast` | Literal/mechanical change in ≤3 named files: text, constants, renames, imports, simple tests, config, docs, lookups |
 | 1 | `gpt-5.3-codex-high` | New logic, 4+ files, typed refactors, tests needing real reasoning, or Tier 0 failed once |
-| 2 | `gpt-5.6-sol-high` (`-xhigh` last resort) | Tricky multi-file logic, concurrency/data-flow bugs, or Tier 1 failed once |
+| 2 | `gpt-6.2-sol-high` (`gpt-6.3-astra-high` last resort) | Tricky multi-file logic, concurrency/data-flow bugs, or Tier 1 failed once |
 
 Quality guard — performance matters more than saving a dollar:
 

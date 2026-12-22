@@ -26,7 +26,7 @@ agent -p --trust --force -w <task-name> --worktree-base <branch> \
 ```
 
 - Worktrees land in `~/.cursor/worktrees/<repo>/<task-name>`. `--worktree-base` defaults to current HEAD; set it explicitly (`origin/dev` or the feature branch).
-- Choose each task's model with the ladder in `/delegate:cursor` (start at the cheapest tier that fits; `composer-2.5-fast` is Free, the rest are billed). Mixing is the point: Free tier for mechanical slices, `gpt-5.3-codex-high` or `gpt-5.6-sol-high` only for slices with real logic. Check `agent --list-models` (or `agent models`) first. Avoid `(NO ZDR)` models for proprietary code.
+- Choose each task's model with the ladder in `/delegate:cursor` (start at the cheapest tier that fits; `composer-2.5-fast` is Free, the rest are billed). Mixing is the point: Free tier for mechanical slices, `gpt-5.3-codex-high` or `gpt-6.2-sol-high` only for slices with real logic. Check `agent --list-models` (or `agent models`) first. Avoid `(NO ZDR)` models for proprietary code.
 - Parallel runs multiply cost, so keep each brief narrow (exact files, "do not explore", "I will validate").
 - Use `--skip-worktree-setup` only if the repo's `.cursor/worktrees.json` setup is slow and not needed.
 - Headless edits **require** `--force` (or `-f` / `--yolo`); without it, changes are only proposed. Constrain with `permissions.deny` (`Shell(git)`, `Read(.env*)`, `Write(.env*)`, `Mcp(*)`) — deny beats `--force`. Never pass `--approve-mcps`.

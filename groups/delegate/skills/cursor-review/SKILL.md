@@ -25,8 +25,8 @@ Run `agent --list-models` (or `agent models`) first. `composer-2.5-fast` is bill
 |---|---|
 | Quick sanity pass, small diff (≤3 files), plan check | `composer-2.5-fast` (Free) |
 | Normal MR / feature diff | `gpt-5.3-codex-high` |
-| Claude-written code that needs a truly different perspective | `gpt-5.6-sol-high` or `gemini-4-argon-high` |
-| Security-adjacent or high-risk diff | `gpt-5.6-sol-xhigh` |
+| Claude-written code that needs a truly different perspective | `gpt-6.2-sol-high` or `gemini-4-argon-high` |
+| Security-adjacent or high-risk diff | `gpt-6.3-astra-high` |
 
 If a Free-tier review returns nothing on a non-trivial diff, don't trust the silence — rerun one tier up. Name the files or diff range in the prompt and tell it not to explore beyond them (cuts token cost).
 
@@ -37,14 +37,14 @@ Avoid `(NO ZDR)` models for proprietary code.
 Put the diff scope in the prompt rather than pasting code — Cursor can read the repo itself. Do **not** pass `--force` or `--approve-mcps` (ask/plan is read-only; MCP auto-approve fights the brief):
 
 ```bash
-agent -p --trust --mode ask --model gpt-5.6-sol-high --output-format json \
+agent -p --trust --mode ask --model gpt-6.2-sol-high --output-format json \
   "Review the changes on this branch vs origin/dev (run git diff origin/dev...HEAD). Focus: <bugs | rule violations | missing tests>. Read CLAUDE.md and .claude/rules first. For each finding give file:line, why it is a real problem, and a concrete fix. Skip style nits. If you find nothing, say so."
 ```
 
 Plan variant:
 
 ```bash
-agent -p --trust --plan --model gpt-5.6-sol-high --output-format json "<goal + constraints + files involved>"
+agent -p --trust --plan --model gpt-6.2-sol-high --output-format json "<goal + constraints + files involved>"
 ```
 
 Add to every review prompt: "Do not use MCP tools, do not read `.env` files, do not edit anything." Ask/plan mode already blocks edits, but Cursor may have MCP servers configured that it calls on its own. Never use a Cursor review to run security scans. The CLI auto-loads `CLAUDE.md` and `.claude/rules`, so say "follow the repo rules" rather than pasting them.

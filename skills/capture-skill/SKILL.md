@@ -136,7 +136,7 @@ Frontmatter:
 ---
 name: <kebab-case>
 description: Use this agent when [trigger context]. Examples: <example>Context: <realistic scenario> user: '<example prompt>' assistant: 'I'll use the <name> agent — <why>' <commentary><why this is the right fit></commentary></example>
-model: inherit | haiku | sonnet | opus
+model: inherit | haiku | sonnet | opus | fable
 color: <green | blue | cyan | yellow | purple | red | orange | pink>
 tools: <comma-separated allowlist>
 ---
@@ -150,8 +150,9 @@ tools: <comma-separated allowlist>
   - `inherit` — use the caller's model (default when unsure)
   - `haiku` — fast mechanical work (batched edits, simple verifications)
   - `sonnet` — workflows needing judgment (rule audits, code review, planning)
-  - `opus` — the hardest multi-step reasoning (architecture, deep debugging, adversarial review)
-  - Use aliases, never pinned IDs like `claude-opus-5-5`, so agents pick up new model releases without edits.
+  - `opus` — complex multi-step work (architecture, deep debugging, adversarial review)
+  - `fable` — the hardest, longest-running tasks; use only when `opus` isn't enough
+  - Use aliases, never pinned IDs like `claude-<tier>-<version>`, so agents pick up new model releases without edits.
 
 Body structure:
 

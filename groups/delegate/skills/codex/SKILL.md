@@ -27,11 +27,13 @@ Model (`-m <slug>`) — the catalog changes, trust `codex debug models` over thi
 | Tier | Model | Use for |
 |---|---|---|
 | 0 | `gpt-6-luna` | Mechanical edits in ≤3 named files, lookups. Weak reviewer — don't trust its "no bugs". |
-| 1 | `gpt-6.1-sol` (default in config) | Normal features, refactors, MR reviews, plans |
-| 1 | `gpt-6.1-terra` | Coding-tuned alternative to sol, 500K context |
-| 2 | `gpt-6-astra` | Hardest logic, security/auth/payments, concurrency, final review of Claude-written code |
+| 1 | `gpt-6.2-sol` | Normal features, refactors, MR reviews, plans |
+| 1 | `gpt-6.1-terra` | Efficient alternative to sol, strong at visual understanding and computer use |
+| 2 | `gpt-6.2-astra` | Hardest logic, security/auth/payments, concurrency, final review of Claude-written code |
 
-Older `gpt-6-sol`, `gpt-5.6-*` exist; use them only if asked.
+Older `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-5.6-*` exist; use them only if asked.
+
+Availability: use only slugs the Step 1 preflight lists for this login. If it lists only luna models, tell the user, and don't run reviews or Tier 1–2 work on luna without their OK.
 
 Reasoning effort: `-c model_reasoning_effort='"<level>"'` — `low | medium | high | xhigh | max` (+ `ultra` on sol/terra/astra). Start `low`/`medium` for edits, `high` for reviews, `xhigh`+ only for the hard cases. Don't use `ultra` without telling the user — it's slow and burns plan quota.
 
@@ -94,7 +96,7 @@ Expected noise: `ERROR codex_models_manager ... failed to refresh available mode
 ### Built-in review
 
 ```bash
-codex review --base origin/dev -c model='"gpt-6.1-sol"' -c model_reasoning_effort='"high"' \
+codex review --base origin/dev -c model='"gpt-6.2-sol"' -c model_reasoning_effort='"high"' \
   "Focus: bugs and rule violations. For each: file:line, why, concrete fix. Skip style nits." \
   < /dev/null > "$SCRATCH/codex-review.md" 2> "$SCRATCH/codex-review.err"
 ```

@@ -83,6 +83,6 @@ Only `name` and `description` are required by the spec. The existing skills foll
 - **`argument-hint`** documents the slash-command arguments, e.g. `<path or module to audit — optional>`.
 - **`allowed-tools`** is a tight allowlist, including specific MCP tool names when needed (e.g. `mcp__playwright__browser_*`, Context7, Snyk).
 - The body is organized as numbered `## Step N:` sections. Keep skills well under ~200 lines.
-- Never pin model IDs (`claude-opus-5-5`) in skills or generated agent frontmatter. Use the aliases `inherit`/`haiku`/`sonnet`/`opus`.
+- Never pin model IDs (`claude-<tier>-<version>`) in skills or generated agent frontmatter. Use the aliases `inherit`/`haiku`/`sonnet`/`opus`/`fable`.
 
 `skills/capture-skill/SKILL.md` is the meta-skill that writes new skills into this repo. Keep its instructions consistent with this file when conventions change.
